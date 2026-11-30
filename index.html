@@ -6,7 +6,7 @@
 <title>デジタル民主主義アンケート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#ffffff; --card:#ffffff; --fg:#14261c; --muted:#55695c; --line:#d5e3da;
@@ -17,6 +17,12 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;line-height:1.7;font-size:16px}
+html[lang="zh-CN"] body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+html[lang="ko"] body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+html[lang="en"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif}
+.lang{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;align-items:center}
+.lang button{min-height:32px;padding:0 12px;font-size:13px;border-radius:99px}
+.lang button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:700}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px 120px}
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);margin:0 -16px 16px;padding-left:16px;padding-right:16px}
 .top-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--muted)}
@@ -82,6 +88,70 @@ noscript{display:block;padding:16px}
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbxL1trkokn8Z2WFP0fRR-VyTvCC1v8t4YNqygWthZTFr5x1kW1biWrlaHqfVXlpkX8Q/exec";
 const SURVEY = {"title":"デジタル民主主義アンケート","intro":"ネットやAIで政治に意見を届けることを、どれくらい身近に感じているかを調べるアンケートです。名前やメールアドレスは聞きません。回答は集計して、今後の取り組みの参考にします。正解はないので、感じたままに答えてください。","definition":"デジタル民主主義とは、ネットやAIなどを使って、市民の意見を集めたり、政治に届けたりする取り組みのことです。例：オンライン署名、ネットでの意見募集、AIを使った意見の整理。","minutesPerQuestion":0.2,"pages":[{"title":"あなたについて","lead":"個人を特定する質問ではありません。","questions":[{"id":"role","type":"single","required":true,"title":"あなたの立場に近いものはどれですか。","options":["高校生","大学生・大学院生","社会人","その他"]},{"id":"interest_politics","type":"scale","required":true,"title":"政治や社会の話題に、ふだんどれくらい関心がありますか。","scale":{"lo":"まったくない","hi":"とてもある"}}]},{"title":"デジタル民主主義との距離","lead":"デジタル民主主義とは、ネットやAIなどを使って、市民の意見を集めたり、政治に届けたりする取り組みのことです。","questions":[{"id":"know_dd","type":"single","required":true,"title":"「デジタル民主主義」という言葉を知っていますか。","options":["内容を人に説明できる","聞いたことがあり、なんとなく分かる","聞いたことはあるが、内容は分からない","今日はじめて知った"]},{"id":"experience","type":"multi","required":true,"exclusive":"どれもない","title":"政治や行政に意見を出すネットの仕組みのうち、使ったことがあるものはどれですか。","hint":"当てはまるものをすべて選べます。","options":["オンライン署名","パブリックコメントへの投稿","Pol.isなどの意見可視化ツール","自治体のネット上の意見募集・投票","政治家・政党への意見送信","どれもない"],"notes":{"オンライン署名":"ネット上で賛同を集め、政府や企業に要望を届けるもの","パブリックコメントへの投稿":"国や自治体が、政策案への意見を募る制度","Pol.isなどの意見可視化ツール":"意見に賛成・反対を投票し、意見の分かれ方を図で見られるもの","自治体のネット上の意見募集・投票":"予算の使い道など、住民が参加して決める取り組み","政治家・政党への意見送信":"SNSやAIチャットなどを通じて、意見や質問を送ること"}},{"id":"interest_dd","type":"scale","required":true,"title":"ネットやAIで意見を出せる仕組みに、どれくらい関心がありますか。","hint":"例：オンライン署名、ネットでの意見募集、AIとの対話で意見を伝える仕組み","scale":{"lo":"まったくない","hi":"とてもある"}}]},{"title":"参加のハードル","lead":"ネットやAIで政治に意見を出す場面を想像してください。次の文は、あなたにどれくらい当てはまりますか。","questions":[{"id":"h1","type":"scale","title":"政治や社会に意見を出したいとき、何から始めればよいか分からない","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"h2","type":"scale","title":"自分が意見を出しても、政治には反映されないと思う","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"h3","type":"scale","title":"ネットで意見を出すとき、個人情報や本人確認（マイナンバーなど）が不安","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"h4","type":"scale","title":"意見を出したり、議論に参加したりする時間がない","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"h5","type":"scale","title":"政治の話をすると、周りから浮いたり、変に思われたりしそう","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"h6","type":"scale","title":"政治や制度の専門知識がないと、意見を言ってはいけない気がする","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"h7","type":"scale","title":"意見を出すアプリやサイトの使い方が難しそう","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"hurdle_top","type":"single","required":true,"title":"上の7つのうち、参加をいちばん遠ざけているのはどれですか。","options":["政治や社会に意見を出したいとき、何から始めればよいか分からない","自分が意見を出しても、政治には反映されないと思う","ネットで意見を出すとき、個人情報や本人確認（マイナンバーなど）が不安","意見を出したり、議論に参加したりする時間がない","政治の話をすると、周りから浮いたり、変に思われたりしそう","政治や制度の専門知識がないと、意見を言ってはいけない気がする","意見を出すアプリやサイトの使い方が難しそう","特に壁はない"]}]},{"title":"参加したくなる条件","lead":"最後のページです。","questions":[{"id":"cond","type":"multi","required":true,"max":3,"title":"どんな条件なら参加しやすくなりますか。","hint":"最大3つまで選べます。","options":["1回5分以内で終わる","匿名で参加できる","友人と一緒に参加できる","出した意見がどう使われたか、結果が見える","スマホだけで完結する","専門家が分かりやすく説明してくれる","大学など身近な場所で開かれる","謝礼や単位などのメリットがある"]},{"id":"event","type":"scale","required":true,"title":"デジタル民主主義を体験したり学んだりできるイベントがあれば、参加したいですか。","hint":"例：オンラインでの意見交換会、意見を出すツールを試すワークショップ","scale":{"lo":"参加したくない","hi":"ぜひ参加したい"}},{"id":"free","type":"text","required":false,"title":"【任意】ご意見があれば自由にお書きください。"}]}]};
 
+const TR = {"デジタル民主主義アンケート": {"en": "Digital Democracy Survey", "zh": "数字民主主义问卷", "ko": "디지털 민주주의 설문조사"}, "ネットやAIで政治に意見を届けることを、どれくらい身近に感じているかを調べるアンケートです。名前やメールアドレスは聞きません。回答は集計して、今後の取り組みの参考にします。正解はないので、感じたままに答えてください。": {"en": "This survey asks how close you feel to the idea of using the internet and AI to bring opinions to politics. We do not ask for your name or email address. Responses are tallied and used as a reference for future efforts. There are no right answers, so please answer as you feel.", "zh": "这是一份了解你在多大程度上觉得“通过网络和 AI 向政治表达意见”是身边之事的问卷。问卷不会询问姓名或电子邮箱。回答将被汇总，作为今后工作的参考。没有标准答案，请按你的真实感受作答。", "ko": "인터넷과 AI로 정치에 의견을 전달하는 일을 얼마나 가깝게 느끼는지 알아보는 설문입니다. 이름이나 이메일 주소는 묻지 않습니다. 응답은 집계하여 앞으로의 활동에 참고합니다. 정답은 없으니 느끼는 대로 답해 주세요."}, "ネットやAIなどを使って、市民の意見を集めたり、政治に届けたりする取り組みのことです。例：オンライン署名、ネットでの意見募集、AIを使った意見の整理。": {"en": "Digital democracy means efforts that use the internet, AI and similar tools to gather citizens' opinions and bring them to politics. Examples: online petitions, online calls for public opinion, and AI-assisted organizing of opinions.", "zh": "数字民主主义，是指利用网络和 AI 等手段，收集市民的意见并传达给政治的各种做法。例如：网络请愿、网上征集意见、利用 AI 整理意见。", "ko": "디지털 민주주의란 인터넷이나 AI 등을 활용해 시민의 의견을 모으고 정치에 전달하는 활동을 말합니다. 예: 온라인 서명, 온라인 의견 모집, AI를 활용한 의견 정리."}, "あなたについて": {"en": "About you", "zh": "关于你", "ko": "응답자 정보"}, "個人を特定する質問ではありません。": {"en": "These questions do not identify you.", "zh": "这些问题不会识别你的个人身份。", "ko": "개인을 특정하는 질문이 아닙니다."}, "あなたの立場に近いものはどれですか。": {"en": "Which of these is closest to your situation?", "zh": "以下哪一项最接近你的身份？", "ko": "다음 중 본인의 입장에 가장 가까운 것은 무엇입니까?"}, "高校生": {"en": "High school student", "zh": "高中生", "ko": "고등학생"}, "大学生・大学院生": {"en": "University or graduate student", "zh": "大学生／研究生", "ko": "대학생·대학원생"}, "社会人": {"en": "Working adult", "zh": "在职人士", "ko": "직장인"}, "その他": {"en": "Other", "zh": "其他", "ko": "기타"}, "政治や社会の話題に、ふだんどれくらい関心がありますか。": {"en": "How interested are you in political and social topics in everyday life?", "zh": "你平时对政治和社会话题有多大兴趣？", "ko": "평소 정치나 사회 이슈에 얼마나 관심이 있습니까?"}, "まったくない": {"en": "Not at all", "zh": "完全没有", "ko": "전혀 없다"}, "とてもある": {"en": "Very much", "zh": "非常有", "ko": "매우 많다"}, "デジタル民主主義との距離": {"en": "How close digital democracy feels", "zh": "与数字民主主义的距离", "ko": "디지털 민주주의와의 거리"}, "デジタル民主主義とは、ネットやAIなどを使って、市民の意見を集めたり、政治に届けたりする取り組みのことです。": {"en": "Digital democracy means efforts that use the internet, AI and similar tools to gather citizens' opinions and bring them to politics.", "zh": "数字民主主义，是指利用网络和 AI 等手段，收集市民的意见并传达给政治的各种做法。", "ko": "디지털 민주주의란 인터넷이나 AI 등을 활용해 시민의 의견을 모으고 정치에 전달하는 활동을 말합니다."}, "「デジタル民主主義」という言葉を知っていますか。": {"en": "Do you know the term “digital democracy”?", "zh": "你知道“数字民主主义”这个词吗？", "ko": "‘디지털 민주주의’라는 말을 알고 있습니까?"}, "内容を人に説明できる": {"en": "I can explain what it means to others", "zh": "我能向别人解释它的含义", "ko": "내용을 다른 사람에게 설명할 수 있다"}, "聞いたことがあり、なんとなく分かる": {"en": "I have heard of it and roughly understand it", "zh": "听说过，大致了解", "ko": "들어 본 적이 있고 대략 안다"}, "聞いたことはあるが、内容は分からない": {"en": "I have heard of it but do not know what it is", "zh": "听说过，但不知道具体内容", "ko": "들어 본 적은 있지만 내용은 모른다"}, "今日はじめて知った": {"en": "I learned of it today", "zh": "今天第一次知道", "ko": "오늘 처음 알았다"}, "政治や行政に意見を出すネットの仕組みのうち、使ったことがあるものはどれですか。": {"en": "Which of these online ways of giving opinions to politics or government have you used?", "zh": "在向政治或行政表达意见的网络方式中，你用过哪些？", "ko": "정치나 행정에 의견을 내는 온라인 방식 중 사용해 본 것은 무엇입니까?"}, "当てはまるものをすべて選べます。": {"en": "You can select all that apply.", "zh": "可多选，请选出所有符合的项。", "ko": "해당하는 것을 모두 선택할 수 있습니다."}, "オンライン署名": {"en": "Online petitions", "zh": "网络请愿", "ko": "온라인 서명"}, "パブリックコメントへの投稿": {"en": "Submitting a public comment", "zh": "提交公众意见（公开征求意见）", "ko": "공개 의견 수렴(퍼블릭 코멘트) 참여"}, "Pol.isなどの意見可視化ツール": {"en": "Opinion visualization tools such as Pol.is", "zh": "Pol.is 等意见可视化工具", "ko": "Pol.is 같은 의견 시각화 도구"}, "自治体のネット上の意見募集・投票": {"en": "Online opinion collection or voting by local governments", "zh": "地方政府的网上征集意见、投票", "ko": "지방자치단체의 온라인 의견 모집·투표"}, "政治家・政党への意見送信": {"en": "Sending opinions to politicians or parties", "zh": "向政治家或政党发送意见", "ko": "정치인·정당에 의견 보내기"}, "どれもない": {"en": "None of these", "zh": "都没有", "ko": "해당 없음"}, "ネット上で賛同を集め、政府や企業に要望を届けるもの": {"en": "Gathering support online to deliver requests to governments or companies", "zh": "在网上收集支持，向政府或企业提出诉求", "ko": "온라인에서 찬성을 모아 정부나 기업에 요구를 전달하는 것"}, "国や自治体が、政策案への意見を募る制度": {"en": "A system in which national or local governments seek opinions on draft policies", "zh": "国家或地方政府就政策草案征求意见的制度", "ko": "국가나 지자체가 정책안에 대한 의견을 모으는 제도"}, "意見に賛成・反対を投票し、意見の分かれ方を図で見られるもの": {"en": "Vote agree or disagree on opinions and see on a chart how opinions split", "zh": "对意见投赞成或反对票，并能用图表看到意见如何分歧", "ko": "의견에 찬성·반대를 투표하고 의견이 갈리는 모습을 그림으로 볼 수 있는 것"}, "予算の使い道など、住民が参加して決める取り組み": {"en": "Initiatives where residents take part in deciding things such as how a budget is spent", "zh": "居民参与决定预算用途等事项的举措", "ko": "예산 사용처 등을 주민이 참여해 결정하는 활동"}, "SNSやAIチャットなどを通じて、意見や質問を送ること": {"en": "Sending opinions or questions through social media or AI chat", "zh": "通过社交媒体或 AI 聊天发送意见或提问", "ko": "SNS나 AI 채팅 등을 통해 의견이나 질문을 보내는 것"}, "ネットやAIで意見を出せる仕組みに、どれくらい関心がありますか。": {"en": "How interested are you in systems that let you share opinions via the internet or AI?", "zh": "你对可以通过网络或 AI 表达意见的机制有多大兴趣？", "ko": "인터넷이나 AI로 의견을 낼 수 있는 방식에 얼마나 관심이 있습니까?"}, "例：オンライン署名、ネットでの意見募集、AIとの対話で意見を伝える仕組み": {"en": "Examples: online petitions, online calls for opinions, ways of conveying opinions through dialogue with AI", "zh": "例如：网络请愿、网上征集意见、通过与 AI 对话来表达意见的机制", "ko": "예: 온라인 서명, 온라인 의견 모집, AI와의 대화로 의견을 전달하는 방식"}, "参加のハードル": {"en": "Barriers to taking part", "zh": "参与的障碍", "ko": "참여의 장벽"}, "ネットやAIで政治に意見を出す場面を想像してください。次の文は、あなたにどれくらい当てはまりますか。": {"en": "Imagine giving your opinion on politics via the internet or AI. How well does each statement describe you?", "zh": "请想象通过网络或 AI 向政治表达意见的场景。下列说法在多大程度上符合你？", "ko": "인터넷이나 AI로 정치에 의견을 내는 장면을 상상해 보세요. 다음 문장은 본인에게 얼마나 해당합니까?"}, "まったく当てはまらない": {"en": "Does not apply at all", "zh": "完全不符合", "ko": "전혀 해당하지 않는다"}, "とても当てはまる": {"en": "Applies very well", "zh": "非常符合", "ko": "매우 해당한다"}, "政治や社会に意見を出したいとき、何から始めればよいか分からない": {"en": "When I want to voice an opinion on politics or society, I do not know where to start", "zh": "想就政治或社会发表意见时，不知道该从哪里开始", "ko": "정치나 사회에 의견을 내고 싶어도 무엇부터 시작해야 할지 모르겠다"}, "自分が意見を出しても、政治には反映されないと思う": {"en": "Even if I voice an opinion, I think it will not be reflected in politics", "zh": "觉得即使我表达了意见，也不会被政治采纳", "ko": "내가 의견을 내도 정치에 반영되지 않을 것 같다"}, "ネットで意見を出すとき、個人情報や本人確認（マイナンバーなど）が不安": {"en": "I am worried about personal information and identity verification (such as My Number) when giving opinions online", "zh": "在网上表达意见时，担心个人信息和身份验证（如 My Number 个人编号）", "ko": "온라인으로 의견을 낼 때 개인정보나 본인 확인(마이넘버 등)이 불안하다"}, "意見を出したり、議論に参加したりする時間がない": {"en": "I do not have time to give opinions or join discussions", "zh": "没有时间表达意见或参与讨论", "ko": "의견을 내거나 토론에 참여할 시간이 없다"}, "政治の話をすると、周りから浮いたり、変に思われたりしそう": {"en": "If I talk about politics, I might stand out or be seen as odd by those around me", "zh": "一谈政治，好像会显得格格不入或被周围人觉得奇怪", "ko": "정치 이야기를 하면 주변에서 튀거나 이상하게 볼 것 같다"}, "政治や制度の専門知識がないと、意見を言ってはいけない気がする": {"en": "I feel I should not give opinions without expert knowledge of politics or institutions", "zh": "觉得没有政治或制度方面的专业知识就不该发表意见", "ko": "정치나 제도에 대한 전문 지식이 없으면 의견을 말하면 안 될 것 같다"}, "意見を出すアプリやサイトの使い方が難しそう": {"en": "Apps or sites for giving opinions look hard to use", "zh": "用于表达意见的应用或网站似乎很难使用", "ko": "의견을 내는 앱이나 사이트의 사용법이 어려울 것 같다"}, "上の7つのうち、参加をいちばん遠ざけているのはどれですか。": {"en": "Of the seven above, which one keeps you from taking part the most?", "zh": "以上七项中，哪一项最让你远离参与？", "ko": "위의 7가지 중 참여를 가장 가로막는 것은 무엇입니까?"}, "特に壁はない": {"en": "There is no particular barrier", "zh": "没有特别的障碍", "ko": "특별한 장벽은 없다"}, "参加したくなる条件": {"en": "Conditions that would make you want to take part", "zh": "让你愿意参与的条件", "ko": "참여하고 싶어지는 조건"}, "最後のページです。": {"en": "This is the last page.", "zh": "这是最后一页。", "ko": "마지막 페이지입니다."}, "どんな条件なら参加しやすくなりますか。": {"en": "Under what conditions would it be easier for you to take part?", "zh": "在什么条件下你会更容易参与？", "ko": "어떤 조건이라면 참여하기 쉬워질까요?"}, "最大3つまで選べます。": {"en": "You can select up to 3.", "zh": "最多可选 3 项。", "ko": "최대 3개까지 선택할 수 있습니다."}, "1回5分以内で終わる": {"en": "Takes 5 minutes or less each time", "zh": "每次 5 分钟内完成", "ko": "1회 5분 이내에 끝난다"}, "匿名で参加できる": {"en": "Can take part anonymously", "zh": "可以匿名参与", "ko": "익명으로 참여할 수 있다"}, "友人と一緒に参加できる": {"en": "Can take part together with friends", "zh": "可以和朋友一起参与", "ko": "친구와 함께 참여할 수 있다"}, "出した意見がどう使われたか、結果が見える": {"en": "Can see how my opinion was used and the results", "zh": "能看到我提出的意见如何被使用及其结果", "ko": "낸 의견이 어떻게 쓰였는지 결과를 볼 수 있다"}, "スマホだけで完結する": {"en": "Can be completed on a smartphone alone", "zh": "仅用手机就能完成", "ko": "스마트폰만으로 끝난다"}, "専門家が分かりやすく説明してくれる": {"en": "Experts explain things in an easy-to-understand way", "zh": "有专家通俗易懂地讲解", "ko": "전문가가 알기 쉽게 설명해 준다"}, "大学など身近な場所で開かれる": {"en": "Held in familiar places such as universities", "zh": "在大学等身边的场所举办", "ko": "대학 등 가까운 곳에서 열린다"}, "謝礼や単位などのメリットがある": {"en": "Offers benefits such as a reward or course credit", "zh": "有酬劳或学分等好处", "ko": "사례비나 학점 같은 혜택이 있다"}, "デジタル民主主義を体験したり学んだりできるイベントがあれば、参加したいですか。": {"en": "Would you want to join an event where you can experience or learn about digital democracy?", "zh": "如果有可以体验或学习数字民主主义的活动，你想参加吗？", "ko": "디지털 민주주의를 체험하거나 배울 수 있는 이벤트가 있다면 참가하고 싶습니까?"}, "例：オンラインでの意見交換会、意見を出すツールを試すワークショップ": {"en": "Examples: an online discussion meeting, a workshop to try tools for giving opinions", "zh": "例如：线上意见交流会、试用意见表达工具的工作坊", "ko": "예: 온라인 의견 교환회, 의견을 내는 도구를 체험하는 워크숍"}, "参加したくない": {"en": "Would not want to join", "zh": "不想参加", "ko": "참가하고 싶지 않다"}, "ぜひ参加したい": {"en": "Would definitely want to join", "zh": "一定想参加", "ko": "꼭 참가하고 싶다"}, "【任意】ご意見があれば自由にお書きください。": {"en": "[Optional] Please write any comments freely.", "zh": "【选填】如有意见，请自由填写。", "ko": "[선택] 의견이 있으면 자유롭게 적어 주세요."}};
+
+const UI = {
+  ja: {
+    answeredLabel: '回答済み ', answeredCount: function (d, t) { return d + ' / ' + t + ' 問'; },
+    allDone: 'すべて回答しました', remain: function (n, m) { return 'あと' + n + '問・約' + m + '分'; },
+    progressAria: '回答の進み具合', optional: '任意', middle: '中間',
+    selected: function (n, max) { return n + ' / ' + max + ' 選択中'; },
+    introTail: function (pg, m) { return '　全' + pg + 'ページ、約' + m + '分で終わります。回答の内容は、このページを閉じても端末に残ります。'; },
+    defnTitle: 'デジタル民主主義とは',
+    missing: function (n) { return 'まだ答えていない質問が' + n + '問あります（赤い枠）。'; },
+    back: '戻る', next: '次へ', send: '送信する', sending: '送信中…',
+    sendError: '送信できませんでした。電波の良い所でもう一度「送信する」を押してください。回答の内容は消えていません。',
+    thanksTitle: 'ご回答ありがとうございました',
+    thanksBody: '回答は集計して、今後の取り組みの参考にします。このページは閉じてかまいません。',
+    thanksNote: '回答は匿名で保存されます。', langLabel: '言語'
+  },
+  en: {
+    answeredLabel: 'Answered ', answeredCount: function (d, t) { return d + ' / ' + t; },
+    allDone: 'All questions answered', remain: function (n, m) { return n + (n === 1 ? ' question' : ' questions') + ' left · about ' + m + ' min'; },
+    progressAria: 'Survey progress', optional: 'optional', middle: 'middle',
+    selected: function (n, max) { return n + ' / ' + max + ' selected'; },
+    introTail: function (pg, m) { return ' ' + pg + ' pages, about ' + m + ' minutes. Your answers stay on this device even if you close the page.'; },
+    defnTitle: 'What is digital democracy?',
+    missing: function (n) { return n + (n === 1 ? ' question is' : ' questions are') + ' still unanswered (red border).'; },
+    back: 'Back', next: 'Next', send: 'Submit', sending: 'Sending…',
+    sendError: 'Could not send. Please press “Submit” again where the signal is better. Your answers have not been lost.',
+    thanksTitle: 'Thank you for your answers',
+    thanksBody: 'Responses are tallied and used as a reference for future efforts. You can close this page.',
+    thanksNote: 'Your answers are saved anonymously.', langLabel: 'Language'
+  },
+  zh: {
+    answeredLabel: '已回答 ', answeredCount: function (d, t) { return d + ' / ' + t + ' 题'; },
+    allDone: '已回答全部题目', remain: function (n, m) { return '还剩 ' + n + ' 题 · 约 ' + m + ' 分钟'; },
+    progressAria: '作答进度', optional: '选填', middle: '中间',
+    selected: function (n, max) { return '已选 ' + n + ' / ' + max; },
+    introTail: function (pg, m) { return ' 共 ' + pg + ' 页，约 ' + m + ' 分钟完成。即使关闭此页面，你的回答也会保留在本设备上。'; },
+    defnTitle: '什么是数字民主主义',
+    missing: function (n) { return '还有 ' + n + ' 题未回答（红色边框）。'; },
+    back: '返回', next: '下一步', send: '提交', sending: '提交中…',
+    sendError: '提交失败。请在信号较好的地方再次点击“提交”。你的回答不会丢失。',
+    thanksTitle: '感谢你的回答',
+    thanksBody: '回答将被汇总，作为今后工作的参考。你可以关闭此页面。',
+    thanksNote: '你的回答将以匿名方式保存。', langLabel: '语言'
+  },
+  ko: {
+    answeredLabel: '응답 완료 ', answeredCount: function (d, t) { return d + ' / ' + t + ' 문항'; },
+    allDone: '모든 문항에 응답했습니다', remain: function (n, m) { return '앞으로 ' + n + '문항 · 약 ' + m + '분'; },
+    progressAria: '응답 진행 상황', optional: '선택', middle: '중간',
+    selected: function (n, max) { return n + ' / ' + max + ' 선택 중'; },
+    introTail: function (pg, m) { return ' 총 ' + pg + '페이지, 약 ' + m + '분이면 끝납니다. 페이지를 닫아도 응답 내용은 이 기기에 남습니다.'; },
+    defnTitle: '디지털 민주주의란',
+    missing: function (n) { return '아직 답하지 않은 문항이 ' + n + '개 있습니다(빨간 테두리).'; },
+    back: '이전', next: '다음', send: '제출', sending: '제출 중…',
+    sendError: '제출하지 못했습니다. 전파가 잘 잡히는 곳에서 다시 ‘제출’을 눌러 주세요. 응답 내용은 사라지지 않았습니다.',
+    thanksTitle: '응답해 주셔서 감사합니다',
+    thanksBody: '응답은 집계하여 앞으로의 활동에 참고합니다. 이 페이지는 닫으셔도 됩니다.',
+    thanksNote: '응답은 익명으로 저장됩니다.', langLabel: '언어'
+  }
+};
+const LANGS = [['ja', '日本語'], ['en', 'English'], ['zh', '中文'], ['ko', '한국어']];
+const TITLES = { ja: 'デジタル民主主義アンケート', en: 'Digital Democracy Survey', zh: '数字民主主义问卷', ko: '디지털 민주주의 설문조사' };
+const HTML_LANG = { ja: 'ja', en: 'en', zh: 'zh-CN', ko: 'ko' };
+
 (function () {
   var app = document.getElementById('app');
   var KEY = 'dd-survey-ext-v1';
@@ -103,6 +173,27 @@ const SURVEY = {"title":"デジタル民主主義アンケート","intro":"ネ�
   var state = saved || { clientId: newId(), page: 0, answers: {}, submitted: false };
   if (!state.clientId) state.clientId = newId();
   state.answers = state.answers || {};
+  function pickLang() {
+    var ok = function (l) { return l && UI[l] ? l : null; };
+    try { var q = new URLSearchParams(location.search).get('lang'); if (ok(q)) return q; } catch (e) {}
+    if (ok(state.lang)) return state.lang;
+    var n = String((navigator.languages && navigator.languages[0]) || navigator.language || 'ja').toLowerCase();
+    if (n.indexOf('zh') === 0) return 'zh';
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    return 'en';
+  }
+  state.lang = pickLang();
+  function t(s) {
+    if (s == null || state.lang === 'ja') return s;
+    var m = TR[s];
+    return (m && m[state.lang]) || s;
+  }
+  function u(key) {
+    var v = UI[state.lang][key];
+    return typeof v === 'function' ? v.apply(null, Array.prototype.slice.call(arguments, 1)) : v;
+  }
+  function setLang(l) { state.lang = l; save(); render(true); }
   var showMissing = false;
   var sending = false;
   var errorMsg = '';
@@ -132,16 +223,25 @@ const SURVEY = {"title":"デジタル民主主義アンケート","intro":"ネ�
     var remain = total - done;
     var mins = Math.max(1, Math.ceil(remain * (SURVEY.minutesPerQuestion || 0.2)));
     var h = el('header', 'top');
+    var lg = el('div', 'lang'); lg.setAttribute('role', 'group'); lg.setAttribute('aria-label', u('langLabel'));
+    LANGS.forEach(function (L) {
+      var b = el('button', null, L[1]); b.type = 'button';
+      b.setAttribute('aria-pressed', state.lang === L[0] ? 'true' : 'false');
+      b.setAttribute('lang', HTML_LANG[L[0]]);
+      b.addEventListener('click', function () { setLang(L[0]); });
+      lg.appendChild(b);
+    });
+    h.appendChild(lg);
     var row = el('div', 'top-row');
     var left = el('span');
-    left.appendChild(document.createTextNode('回答済み '));
-    left.appendChild(el('b', null, done + ' / ' + total + ' 問'));
-    var right = el('span', null, remain === 0 ? 'すべて回答しました' : 'あと' + remain + '問・約' + mins + '分');
+    left.appendChild(document.createTextNode(u('answeredLabel')));
+    left.appendChild(el('b', null, u('answeredCount', done, total)));
+    var right = el('span', null, remain === 0 ? u('allDone') : u('remain', remain, mins));
     row.appendChild(left); row.appendChild(right);
     var bar = el('div', 'bar');
     bar.setAttribute('role', 'progressbar');
     bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', String(total)); bar.setAttribute('aria-valuenow', String(done));
-    bar.setAttribute('aria-label', '回答の進み具合');
+    bar.setAttribute('aria-label', u('progressAria'));
     var fill = el('i'); fill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
     bar.appendChild(fill);
     h.appendChild(row); h.appendChild(bar);
@@ -152,16 +252,16 @@ const SURVEY = {"title":"デジタル民主主義アンケート","intro":"ネ�
     var card = el('section', 'card');
     card.id = 'q-' + q.id;
     cardsById[q.id] = card;
-    var title = el('p', 'q', q.title);
-    if (q.type === 'text') title.appendChild(el('small', null, '任意'));
+    var title = el('p', 'q', t(q.title));
+    if (q.type === 'text') title.appendChild(el('small', null, u('optional')));
     card.appendChild(title);
-    if (q.hint) card.appendChild(el('p', 'hint', q.hint));
+    if (q.hint) card.appendChild(el('p', 'hint', t(q.hint)));
     var name = 'f-' + q.id;
     var notes = q.notes || {};
 
     function labelWith(o) {
-      var s = el('span', 'txt', o);
-      if (notes[o]) s.appendChild(el('span', 'sub', notes[o]));
+      var s = el('span', 'txt', t(o));
+      if (notes[o]) s.appendChild(el('span', 'sub', t(notes[o])));
       return s;
     }
 
@@ -202,25 +302,25 @@ const SURVEY = {"title":"デジタル民主主義アンケート","intro":"ネ�
         box2.appendChild(lab);
       });
       card.appendChild(box2);
-      if (q.max) card.appendChild(el('p', 'count', sel.length + ' / ' + q.max + ' 選択中'));
+      if (q.max) card.appendChild(el('p', 'count', u('selected', sel.length, q.max)));
     } else if (q.type === 'scale') {
-      var g = el('div', 'scale'); g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', q.title);
+      var g = el('div', 'scale'); g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', t(q.title));
       for (var n = 1; n <= 5; n++) (function (n) {
         var lab = el('label', 'sc');
         var inp = el('input'); inp.type = 'radio'; inp.name = name; inp.value = String(n);
         inp.checked = Number(state.answers[q.id]) === n;
-        inp.setAttribute('aria-label', n + '（' + (n === 1 ? q.scale.lo : n === 5 ? q.scale.hi : '中間') + '）');
+        inp.setAttribute('aria-label', n + '（' + (n === 1 ? t(q.scale.lo) : n === 5 ? t(q.scale.hi) : u('middle')) + '）');
         inp.addEventListener('change', function () { state.answers[q.id] = n; changed(); advance(q); });
         lab.appendChild(inp); lab.appendChild(document.createTextNode(String(n)));
         g.appendChild(lab);
       })(n);
       card.appendChild(g);
       var ends = el('div', 'ends');
-      ends.appendChild(el('span', null, '1　' + q.scale.lo));
-      ends.appendChild(el('span', null, '5　' + q.scale.hi));
+      ends.appendChild(el('span', null, '1　' + t(q.scale.lo)));
+      ends.appendChild(el('span', null, '5　' + t(q.scale.hi)));
       card.appendChild(ends);
     } else if (q.type === 'text') {
-      var ta = el('textarea'); ta.maxLength = 2000; ta.setAttribute('aria-label', q.title);
+      var ta = el('textarea'); ta.maxLength = 2000; ta.setAttribute('aria-label', t(q.title));
       ta.value = state.answers[q.id] || '';
       ta.addEventListener('input', function () { state.answers[q.id] = ta.value; save(); });
       card.appendChild(ta);
@@ -252,6 +352,8 @@ const SURVEY = {"title":"デジタル民主主義アンケート","intro":"ネ�
     var focusId = document.activeElement && document.activeElement.name;
     var focusVal = document.activeElement && document.activeElement.value;
     app.textContent = '';
+    document.documentElement.lang = HTML_LANG[state.lang];
+    document.title = TITLES[state.lang];
 
     if (state.submitted) { renderThanks(); return; }
 
@@ -262,20 +364,20 @@ const SURVEY = {"title":"デジタル民主主義アンケート","intro":"ネ�
     app.appendChild(dots);
 
     if (state.page === 0) {
-      app.appendChild(el('h1', null, SURVEY.title));
-      app.appendChild(el('p', 'intro', SURVEY.intro + '　全' + pages.length + 'ページ、約' + Math.max(1, Math.round(required.length * (SURVEY.minutesPerQuestion || 0.2))) + '分で終わります。回答の内容は、このページを閉じても端末に残ります。'));
+      app.appendChild(el('h1', null, t(SURVEY.title)));
+      app.appendChild(el('p', 'intro', t(SURVEY.intro) + u('introTail', pages.length, Math.max(1, Math.round(required.length * (SURVEY.minutesPerQuestion || 0.2))))));
       if (SURVEY.definition) {
-        var d = el('div', 'defn'); d.appendChild(el('b', null, 'デジタル民主主義とは'));
-        d.appendChild(document.createTextNode(SURVEY.definition.replace(/^デジタル民主主義とは、/, '')));
+        var d = el('div', 'defn'); d.appendChild(el('b', null, u('defnTitle')));
+        d.appendChild(document.createTextNode(t(SURVEY.definition.replace(/^デジタル民主主義とは、/, ''))));
         app.appendChild(d);
       }
     }
-    app.appendChild(el('h2', null, (state.page + 1) + '/' + pages.length + '　' + p.title));
-    if (p.lead) app.appendChild(el('p', 'lead', p.lead));
+    app.appendChild(el('h2', null, (state.page + 1) + '/' + pages.length + '　' + t(p.title)));
+    if (p.lead) app.appendChild(el('p', 'lead', t(p.lead)));
 
     var miss = pageMissing(p);
     if (showMissing && miss.length) {
-      var m = el('p', 'msg', 'まだ答えていない質問が' + miss.length + '問あります（赤い枠）。');
+      var m = el('p', 'msg', u('missing', miss.length));
       m.setAttribute('role', 'alert');
       app.appendChild(m);
     }
@@ -290,12 +392,12 @@ const SURVEY = {"title":"デジタル民主主義アンケート","intro":"ネ�
 
     var nav = el('div', 'nav'); var navIn = el('div', 'nav-in');
     if (state.page > 0) {
-      var back = el('button', null, '戻る'); back.type = 'button';
+      var back = el('button', null, u('back')); back.type = 'button';
       back.addEventListener('click', function () { state.page--; showMissing = false; errorMsg = ''; save(); render(); window.scrollTo(0, 0); });
       navIn.appendChild(back);
     }
     var last = state.page === pages.length - 1;
-    var next = el('button', 'primary', last ? (sending ? '送信中…' : '送信する') : '次へ'); next.type = 'button';
+    var next = el('button', 'primary', last ? (sending ? u('sending') : u('send')) : u('next')); next.type = 'button';
     next.disabled = sending;
     next.addEventListener('click', function () { last ? submit() : goNext(cards); });
     navIn.appendChild(next); nav.appendChild(navIn); app.appendChild(nav);
@@ -342,7 +444,7 @@ const SURVEY = {"title":"デジタル民主主義アンケート","intro":"ネ�
     var payload = { clientId: state.clientId, answers: buildAnswers() };
     var fail = function () {
       sending = false;
-      errorMsg = '送信できませんでした。電波の良い所でもう一度「送信する」を押してください。回答の内容は消えていません。';
+      errorMsg = u('sendError');
       render(true);
     };
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
@@ -358,10 +460,10 @@ const SURVEY = {"title":"デジタル民主主義アンケート","intro":"ネ�
 
   function renderThanks() {
     var box = el('div', 'thanks');
-    box.appendChild(el('h1', null, 'ご回答ありがとうございました'));
-    box.appendChild(el('p', 'intro', '回答は集計して、今後の取り組みの参考にします。このページは閉じてかまいません。'));
+    box.appendChild(el('h1', null, u('thanksTitle')));
+    box.appendChild(el('p', 'intro', u('thanksBody')));
     app.appendChild(box);
-    app.appendChild(el('p', 'note', '回答は匿名で保存されます。'));
+    app.appendChild(el('p', 'note', u('thanksNote')));
   }
 
   render();
