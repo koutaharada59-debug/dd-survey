@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>デジタル民主主義アンケート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --card:#ffffff; --fg:#14261c; --muted:#55695c; --line:#d5e3da;
+  --accent:#0f8a4f; --accent-fg:#ffffff; --accent-soft:#e6f5ec; --warn:#b3261e; --warn-soft:#fdecea;
+  --track:#dcebe2; --radius:14px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 120px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);margin:0 -16px 16px;padding-left:16px;padding-right:16px}
+.top-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--muted)}
+.top-row b{color:var(--fg);font-size:15px;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--track);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s ease}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+h1{font-size:20px;line-height:1.4;margin:8px 0 8px}
+h2{font-size:18px;line-height:1.4;margin:0 0 4px}
+.intro,.lead{color:var(--muted);font-size:14px;margin:0 0 16px}
+.defn{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 16px}
+.defn b{display:block;margin-bottom:2px}
+.stepdots{display:flex;gap:6px;margin:0 0 12px}
+.stepdots span{flex:1;height:4px;border-radius:99px;background:var(--track)}
+.stepdots span.done{background:var(--accent)}
+.stepdots span.now{background:var(--accent);opacity:.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px}
+.card{scroll-margin-top:84px}
+.card.missing{border-color:var(--warn);background:var(--warn-soft)}
+.q{font-weight:500;font-size:16px;margin:0 0 10px}
+.q small{display:inline-block;margin-left:6px;font-weight:400;color:var(--muted);font-size:12px}
+.hint{font-size:13px;color:var(--muted);margin:-4px 0 10px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{position:relative;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card);min-height:48px}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt .mark{flex:none;width:20px;height:20px;border:2px solid var(--muted);border-radius:50%;margin-top:2px}
+.opt.multi .mark{border-radius:6px}
+.opt .txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.opt .sub{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt:has(input:checked) .mark{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--accent-soft)}
+.opt.multi:has(input:checked) .mark{box-shadow:none;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opt.off{opacity:.45;cursor:not-allowed}
+.opt.off input{cursor:not-allowed}
+.count{font-size:12px;color:var(--muted);margin:8px 0 0}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sc{position:relative;display:flex;align-items:center;justify-content:center;height:48px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:17px;font-weight:500;background:var(--card);font-variant-numeric:tabular-nums}
+.sc input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sc:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.sc:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:12px;color:var(--muted)}
+.ends span:last-child{text-align:right}
+textarea{width:100%;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--fg);resize:vertical}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:6}
+.nav-in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+button{font:inherit;border-radius:12px;min-height:50px;padding:0 18px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+button.primary{flex:1;background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:700}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.msg{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:14px}
+.thanks{text-align:center;padding:48px 8px}
+.thanks h1{font-size:22px}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+noscript{display:block;padding:16px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <noscript>このアンケートはJavaScriptが必要です。</noscript>
+</div>
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxL1trkokn8Z2WFP0fRR-VyTvCC1v8t4YNqygWthZTFr5x1kW1biWrlaHqfVXlpkX8Q/exec";
+const SURVEY = {"title":"デジタル民主主義アンケート","intro":"ネットやAIで政治に意見を届けることを、どれくらい身近に感じているかを調べるアンケートです。名前やメールアドレスは聞きません。回答は集計して、今後の取り組みの参考にします。正解はないので、感じたままに答えてください。","definition":"デジタル民主主義とは、ネットやAIなどを使って、市民の意見を集めたり、政治に届けたりする取り組みのことです。例：オンライン署名、ネットでの意見募集、AIを使った意見の整理。","minutesPerQuestion":0.2,"pages":[{"title":"あなたについて","lead":"個人を特定する質問ではありません。","questions":[{"id":"role","type":"single","required":true,"title":"あなたの立場に近いものはどれですか。","options":["高校生","大学生・大学院生","社会人","その他"]},{"id":"interest_politics","type":"scale","required":true,"title":"政治や社会の話題に、ふだんどれくらい関心がありますか。","scale":{"lo":"まったくない","hi":"とてもある"}}]},{"title":"デジタル民主主義との距離","lead":"デジタル民主主義とは、ネットやAIなどを使って、市民の意見を集めたり、政治に届けたりする取り組みのことです。","questions":[{"id":"know_dd","type":"single","required":true,"title":"「デジタル民主主義」という言葉を知っていますか。","options":["内容を人に説明できる","聞いたことがあり、なんとなく分かる","聞いたことはあるが、内容は分からない","今日はじめて知った"]},{"id":"experience","type":"multi","required":true,"exclusive":"どれもない","title":"政治や行政に意見を出すネットの仕組みのうち、使ったことがあるものはどれですか。","hint":"当てはまるものをすべて選べます。","options":["オンライン署名","パブリックコメントへの投稿","Pol.isなどの意見可視化ツール","自治体のネット上の意見募集・投票","政治家・政党への意見送信","どれもない"],"notes":{"オンライン署名":"ネット上で賛同を集め、政府や企業に要望を届けるもの","パブリックコメントへの投稿":"国や自治体が、政策案への意見を募る制度","Pol.isなどの意見可視化ツール":"意見に賛成・反対を投票し、意見の分かれ方を図で見られるもの","自治体のネット上の意見募集・投票":"予算の使い道など、住民が参加して決める取り組み","政治家・政党への意見送信":"SNSやAIチャットなどを通じて、意見や質問を送ること"}},{"id":"interest_dd","type":"scale","required":true,"title":"ネットやAIで意見を出せる仕組みに、どれくらい関心がありますか。","hint":"例：オンライン署名、ネットでの意見募集、AIとの対話で意見を伝える仕組み","scale":{"lo":"まったくない","hi":"とてもある"}}]},{"title":"参加のハードル","lead":"ネットやAIで政治に意見を出す場面を想像してください。次の文は、あなたにどれくらい当てはまりますか。","questions":[{"id":"h1","type":"scale","title":"政治や社会に意見を出したいとき、何から始めればよいか分からない","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"h2","type":"scale","title":"自分が意見を出しても、政治には反映されないと思う","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"h3","type":"scale","title":"ネットで意見を出すとき、個人情報や本人確認（マイナンバーなど）が不安","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"h4","type":"scale","title":"意見を出したり、議論に参加したりする時間がない","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"h5","type":"scale","title":"政治の話をすると、周りから浮いたり、変に思われたりしそう","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"h6","type":"scale","title":"政治や制度の専門知識がないと、意見を言ってはいけない気がする","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"h7","type":"scale","title":"意見を出すアプリやサイトの使い方が難しそう","scale":{"lo":"まったく当てはまらない","hi":"とても当てはまる"},"required":true},{"id":"hurdle_top","type":"single","required":true,"title":"上の7つのうち、参加をいちばん遠ざけているのはどれですか。","options":["政治や社会に意見を出したいとき、何から始めればよいか分からない","自分が意見を出しても、政治には反映されないと思う","ネットで意見を出すとき、個人情報や本人確認（マイナンバーなど）が不安","意見を出したり、議論に参加したりする時間がない","政治の話をすると、周りから浮いたり、変に思われたりしそう","政治や制度の専門知識がないと、意見を言ってはいけない気がする","意見を出すアプリやサイトの使い方が難しそう","特に壁はない"]}]},{"title":"参加したくなる条件","lead":"最後のページです。","questions":[{"id":"cond","type":"multi","required":true,"max":3,"title":"どんな条件なら参加しやすくなりますか。","hint":"最大3つまで選べます。","options":["1回5分以内で終わる","匿名で参加できる","友人と一緒に参加できる","出した意見がどう使われたか、結果が見える","スマホだけで完結する","専門家が分かりやすく説明してくれる","大学など身近な場所で開かれる","謝礼や単位などのメリットがある"]},{"id":"event","type":"scale","required":true,"title":"デジタル民主主義を体験したり学んだりできるイベントがあれば、参加したいですか。","hint":"例：オンラインでの意見交換会、意見を出すツールを試すワークショップ","scale":{"lo":"参加したくない","hi":"ぜひ参加したい"}},{"id":"free","type":"text","required":false,"title":"【任意】ご意見があれば自由にお書きください。"}]}]};
+
+(function () {
+  var app = document.getElementById('app');
+  var KEY = 'dd-survey-ext-v1';
+
+  function load() {
+    try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') return s; } catch (e) {}
+    return null;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function newId() {
+    var a = new Uint8Array(8);
+    (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.floor(Math.random() * 256); });
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+
+  var saved = load();
+  var state = saved || { clientId: newId(), page: 0, answers: {}, submitted: false };
+  if (!state.clientId) state.clientId = newId();
+  state.answers = state.answers || {};
+  var showMissing = false;
+  var sending = false;
+  var errorMsg = '';
+
+  var pages = SURVEY.pages;
+  var required = [];
+  pages.forEach(function (p) { p.questions.forEach(function (q) { if (q.required) required.push(q); }); });
+
+  function isAnswered(q) {
+    var v = state.answers[q.id];
+    if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+    if (q.type === 'text') return !!(v && String(v).trim());
+    return v !== undefined && v !== null && v !== '';
+  }
+  function answeredCount() { return required.filter(isAnswered).length; }
+  function pageMissing(p) { return p.questions.filter(function (q) { return q.required && !isAnswered(q); }); }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function renderProgress(root) {
+    var done = answeredCount(), total = required.length;
+    var remain = total - done;
+    var mins = Math.max(1, Math.ceil(remain * (SURVEY.minutesPerQuestion || 0.2)));
+    var h = el('header', 'top');
+    var row = el('div', 'top-row');
+    var left = el('span');
+    left.appendChild(document.createTextNode('回答済み '));
+    left.appendChild(el('b', null, done + ' / ' + total + ' 問'));
+    var right = el('span', null, remain === 0 ? 'すべて回答しました' : 'あと' + remain + '問・約' + mins + '分');
+    row.appendChild(left); row.appendChild(right);
+    var bar = el('div', 'bar');
+    bar.setAttribute('role', 'progressbar');
+    bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', String(total)); bar.setAttribute('aria-valuenow', String(done));
+    bar.setAttribute('aria-label', '回答の進み具合');
+    var fill = el('i'); fill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+    bar.appendChild(fill);
+    h.appendChild(row); h.appendChild(bar);
+    root.appendChild(h);
+  }
+
+  function renderQuestion(q, cardsById) {
+    var card = el('section', 'card');
+    card.id = 'q-' + q.id;
+    cardsById[q.id] = card;
+    var title = el('p', 'q', q.title);
+    if (q.type === 'text') title.appendChild(el('small', null, '任意'));
+    card.appendChild(title);
+    if (q.hint) card.appendChild(el('p', 'hint', q.hint));
+    var name = 'f-' + q.id;
+    var notes = q.notes || {};
+
+    function labelWith(o) {
+      var s = el('span', 'txt', o);
+      if (notes[o]) s.appendChild(el('span', 'sub', notes[o]));
+      return s;
+    }
+
+    if (q.type === 'single') {
+      var box = el('div', 'opts'); box.setAttribute('role', 'radiogroup');
+      q.options.forEach(function (o) {
+        var lab = el('label', 'opt');
+        var inp = el('input'); inp.type = 'radio'; inp.name = name; inp.value = o;
+        inp.checked = state.answers[q.id] === o;
+        inp.addEventListener('change', function () { state.answers[q.id] = o; changed(); advance(q); });
+        lab.appendChild(inp); lab.appendChild(el('span', 'mark')); lab.appendChild(labelWith(o));
+        box.appendChild(lab);
+      });
+      card.appendChild(box);
+    } else if (q.type === 'multi') {
+      var sel = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [];
+      var full = q.max && sel.length >= q.max;
+      var box2 = el('div', 'opts');
+      q.options.forEach(function (o) {
+        var on = sel.indexOf(o) >= 0;
+        var lab = el('label', 'opt multi' + (full && !on ? ' off' : ''));
+        var inp = el('input'); inp.type = 'checkbox'; inp.name = name; inp.value = o;
+        inp.checked = on; inp.disabled = !!(full && !on);
+        inp.addEventListener('change', function () {
+          var cur = Array.isArray(state.answers[q.id]) ? state.answers[q.id].slice() : [];
+          var i = cur.indexOf(o);
+          if (inp.checked && i < 0) {
+            if (q.exclusive && o === q.exclusive) { cur = [o]; }
+            else {
+              if (q.exclusive) cur = cur.filter(function (x) { return x !== q.exclusive; });
+              cur.push(o);
+            }
+          }
+          if (!inp.checked && i >= 0) cur.splice(i, 1);
+          state.answers[q.id] = cur; changed();
+        });
+        lab.appendChild(inp); lab.appendChild(el('span', 'mark')); lab.appendChild(labelWith(o));
+        box2.appendChild(lab);
+      });
+      card.appendChild(box2);
+      if (q.max) card.appendChild(el('p', 'count', sel.length + ' / ' + q.max + ' 選択中'));
+    } else if (q.type === 'scale') {
+      var g = el('div', 'scale'); g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', q.title);
+      for (var n = 1; n <= 5; n++) (function (n) {
+        var lab = el('label', 'sc');
+        var inp = el('input'); inp.type = 'radio'; inp.name = name; inp.value = String(n);
+        inp.checked = Number(state.answers[q.id]) === n;
+        inp.setAttribute('aria-label', n + '（' + (n === 1 ? q.scale.lo : n === 5 ? q.scale.hi : '中間') + '）');
+        inp.addEventListener('change', function () { state.answers[q.id] = n; changed(); advance(q); });
+        lab.appendChild(inp); lab.appendChild(document.createTextNode(String(n)));
+        g.appendChild(lab);
+      })(n);
+      card.appendChild(g);
+      var ends = el('div', 'ends');
+      ends.appendChild(el('span', null, '1　' + q.scale.lo));
+      ends.appendChild(el('span', null, '5　' + q.scale.hi));
+      card.appendChild(ends);
+    } else if (q.type === 'text') {
+      var ta = el('textarea'); ta.maxLength = 2000; ta.setAttribute('aria-label', q.title);
+      ta.value = state.answers[q.id] || '';
+      ta.addEventListener('input', function () { state.answers[q.id] = ta.value; save(); });
+      card.appendChild(ta);
+    }
+    return card;
+  }
+
+  // 1つ選ぶ・5段階の質問に答えたら、同じページの次の質問まで自動でスクロールする（複数選択は対象外）
+  function advance(q) {
+    var qs = pages[state.page].questions;
+    var i = qs.indexOf(q);
+    var next = i >= 0 ? qs[i + 1] : null;
+    if (!next) return;
+    setTimeout(function () {
+      var c = document.getElementById('q-' + next.id);
+      if (c) c.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }, 200);
+  }
+
+  // 回答のたびに画面を描き直す。スクロール位置とフォーカスは render 側で戻す
+  function changed() {
+    save();
+    showMissing = showMissing && pageMissing(pages[state.page]).length > 0;
+    render(true);
+  }
+
+  function render(keepScroll) {
+    var y = window.scrollY;
+    var focusId = document.activeElement && document.activeElement.name;
+    var focusVal = document.activeElement && document.activeElement.value;
+    app.textContent = '';
+
+    if (state.submitted) { renderThanks(); return; }
+
+    renderProgress(app);
+    var p = pages[state.page];
+    var dots = el('div', 'stepdots'); dots.setAttribute('aria-hidden', 'true');
+    pages.forEach(function (_, i) { dots.appendChild(el('span', i < state.page ? 'done' : i === state.page ? 'now' : '')); });
+    app.appendChild(dots);
+
+    if (state.page === 0) {
+      app.appendChild(el('h1', null, SURVEY.title));
+      app.appendChild(el('p', 'intro', SURVEY.intro + '　全' + pages.length + 'ページ、約' + Math.max(1, Math.round(required.length * (SURVEY.minutesPerQuestion || 0.2))) + '分で終わります。回答の内容は、このページを閉じても端末に残ります。'));
+      if (SURVEY.definition) {
+        var d = el('div', 'defn'); d.appendChild(el('b', null, 'デジタル民主主義とは'));
+        d.appendChild(document.createTextNode(SURVEY.definition.replace(/^デジタル民主主義とは、/, '')));
+        app.appendChild(d);
+      }
+    }
+    app.appendChild(el('h2', null, (state.page + 1) + '/' + pages.length + '　' + p.title));
+    if (p.lead) app.appendChild(el('p', 'lead', p.lead));
+
+    var miss = pageMissing(p);
+    if (showMissing && miss.length) {
+      var m = el('p', 'msg', 'まだ答えていない質問が' + miss.length + '問あります（赤い枠）。');
+      m.setAttribute('role', 'alert');
+      app.appendChild(m);
+    }
+    if (errorMsg) { var e2 = el('p', 'msg', errorMsg); e2.setAttribute('role', 'alert'); app.appendChild(e2); }
+
+    var cards = {};
+    p.questions.forEach(function (q) {
+      var c = renderQuestion(q, cards);
+      if (showMissing && q.required && !isAnswered(q)) c.classList.add('missing');
+      app.appendChild(c);
+    });
+
+    var nav = el('div', 'nav'); var navIn = el('div', 'nav-in');
+    if (state.page > 0) {
+      var back = el('button', null, '戻る'); back.type = 'button';
+      back.addEventListener('click', function () { state.page--; showMissing = false; errorMsg = ''; save(); render(); window.scrollTo(0, 0); });
+      navIn.appendChild(back);
+    }
+    var last = state.page === pages.length - 1;
+    var next = el('button', 'primary', last ? (sending ? '送信中…' : '送信する') : '次へ'); next.type = 'button';
+    next.disabled = sending;
+    next.addEventListener('click', function () { last ? submit() : goNext(cards); });
+    navIn.appendChild(next); nav.appendChild(navIn); app.appendChild(nav);
+
+    if (keepScroll) window.scrollTo(0, y);
+    if (focusId) {
+      var again = app.querySelectorAll('input[name="' + focusId + '"]');
+      for (var i = 0; i < again.length; i++) if (again[i].value === focusVal) { again[i].focus({ preventScroll: true }); break; }
+    }
+  }
+
+  function goNext(cards) {
+    var miss = pageMissing(pages[state.page]);
+    if (miss.length) {
+      showMissing = true; render();
+      var first = document.getElementById('q-' + miss[0].id);
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    state.page++; showMissing = false; errorMsg = ''; save(); render(); window.scrollTo(0, 0);
+  }
+
+  function buildAnswers() {
+    var out = {};
+    pages.forEach(function (p) {
+      p.questions.forEach(function (q) {
+        var v = state.answers[q.id];
+        if (v !== undefined) out[q.id] = v;
+      });
+    });
+    return out;
+  }
+
+  function submit() {
+    var allMiss = [];
+    pages.forEach(function (p, pi) { pageMissing(p).forEach(function (q) { allMiss.push({ q: q, pi: pi }); }); });
+    if (allMiss.length) {
+      state.page = allMiss[0].pi; showMissing = true; save(); render();
+      var first = document.getElementById('q-' + allMiss[0].q.id);
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    sending = true; errorMsg = ''; render(true);
+    var payload = { clientId: state.clientId, answers: buildAnswers() };
+    var fail = function () {
+      sending = false;
+      errorMsg = '送信できませんでした。電波の良い所でもう一度「送信する」を押してください。回答の内容は消えていません。';
+      render(true);
+    };
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok) { done(); } else { fail(); } })
+      .catch(fail);
+  }
+
+  function done() {
+    sending = false; state.submitted = true; state.answers = {}; state.page = 0; save();
+    render(); window.scrollTo(0, 0);
+  }
+
+  function renderThanks() {
+    var box = el('div', 'thanks');
+    box.appendChild(el('h1', null, 'ご回答ありがとうございました'));
+    box.appendChild(el('p', 'intro', '回答は集計して、今後の取り組みの参考にします。このページは閉じてかまいません。'));
+    app.appendChild(box);
+    app.appendChild(el('p', 'note', '回答は匿名で保存されます。'));
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
